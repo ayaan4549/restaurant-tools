@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Restaurant Tools — Comparison Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface2: #f4f3ef;
+      --border: rgba(0,0,0,0.1);
+      --border-strong: rgba(0,0,0,0.2);
+      --text: #1a1a18;
+      --text-muted: #6b6b67;
+      --text-faint: #9b9b96;
+      --teal-bg: #E1F5EE; --teal-text: #085041; --teal-border: #5DCAA5;
+      --amber-bg: #FAEEDA; --amber-text: #633806; --amber-border: #EF9F27;
+      --purple-bg: #EEEDFE; --purple-text: #3C3489; --purple-border: #AFA9EC;
+      --blue-bg: #E6F1FB; --blue-text: #0C447C; --blue-border: #85B7EB;
+      --green-bg: #EAF3DE; --green-text: #27500A;
+      --gray-bg: #F1EFE8; --gray-text: #5F5E5A;
+      --dot-strong: #1D9E75;
+      --dot-med: #EF9F27;
+      --dot-weak: #B4B2A9;
+      --info-border: #378ADD;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 0 1.5rem;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+    header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .chip {
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    main { padding: 2rem 0 4rem; }
+
+    section { margin-bottom: 2.5rem; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 1rem;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .tool-card:hover { border-color: var(--border-strong); }
+    .tool-card.selected { border: 2px solid var(--info-border); }
+
+    .tool-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .badge-core { background: var(--teal-bg); color: var(--teal-text); }
+    .badge-cost { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-menu { background: var(--purple-bg); color: var(--purple-text); }
+
+    .tool-name { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .tool-tagline { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
+
+    .feature-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .feature-label { color: var(--text-muted); }
+
+    .pill {
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    .pill-strong { background: var(--green-bg); color: var(--green-text); }
+    .pill-med { background: var(--amber-bg); color: var(--amber-text); }
+    .pill-weak { background: var(--gray-bg); color: var(--gray-text); }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* Compare table */
+    .compare-wrap {
+      background: var(--surface2);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+    }
+
+    .compare-table th {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+      padding: 0 8px 12px;
+    }
+
+    .compare-table th:first-child { text-align: left; width: 160px; }
+
+    .compare-table td {
+      text-align: center;
+      padding: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .compare-table td:first-child {
+      text-align: left;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .dot { font-size: 14px; }
+    .dot-s { color: var(--dot-strong); }
+    .dot-m { color: var(--dot-med); }
+    .dot-w { color: var(--dot-weak); }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Architecture */
+    .arch-layers { display: flex; flex-direction: column; gap: 8px; }
+
+    .arch-layer {
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+    }
+
+    .layer-purple { background: var(--purple-bg); border: 1px solid var(--purple-border); }
+    .layer-teal   { background: var(--teal-bg);   border: 1px solid var(--teal-border); }
+    .layer-amber  { background: var(--amber-bg);  border: 1px solid var(--amber-border); }
+    .layer-blue   { background: var(--blue-bg);   border: 1px solid var(--blue-border); }
+
+    .layer-title { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .layer-purple .layer-title { color: var(--purple-text); }
+    .layer-teal   .layer-title { color: var(--teal-text); }
+    .layer-amber  .layer-title { color: var(--amber-text); }
+    .layer-blue   .layer-title { color: var(--blue-text); }
+
+    .layer-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .tag-purple { background: #CECBF6; color: #26215C; }
+    .tag-teal   { background: #9FE1CB; color: #04342C; }
+    .tag-amber  { background: #FAC775; color: #412402; }
+    .tag-blue   { background: #B5D4F4; color: #042C53; }
+
+    .arch-arrow {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-faint);
+      padding: 2px 0;
+    }
+
+    /* Insight cards */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .insight-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .insight-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .insight-body { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-faint);
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>AI Restaurant Management Tools</h1>
+    <p>Compare the best AI-enabled platforms for recipes, inventory, allergens, and menu optimisation — and see how they fit together.</p>
+    <nav>
+      <button class="chip active" onclick="filterCards('all', this)">All tools</button>
+      <button class="chip" onclick="filterCards('core', this)">Core AI brain</button>
+      <button class="chip" onclick="filterCards('cost', this)">Cost &amp; invoicing</button>
+      <button class="chip" onclick="filterCards('menu', this)">Menu intelligence</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- Tool Cards -->
+    <section>
+      <div class="section-label">Platform overview</div>
+      <div class="tool-grid" id="tool-grid">
+
+        <div class="tool-card" data-cat="core" onclick="this.classList.toggle('selected')">
+          <span class="tool-badge badge-core">Core AI brain</span>
+          <div class="tool-name">Apicbase</div>
+          <div class="tool-tagline">Recipe, inventory &amp; menu costing with POS-linked stock depletion</div>
+          <div class="feature-row"><span class="feature-label">Recipe intelligence</span><span class="pill pill-strong">Strong</span></div>
+          <div class="feature-row"><span class="feature-label">Inventory control</span><span class="pill pill-strong">Strong</span></div>
+          <div class="feature-row"><span class="feature-label">Allergen / compliance</span><span class="pill pill-med">Partial</span></div>
+          <div class="feature-row"><span class="feature-label">Menu publishing</span><span class="pill pill-med">Dashboard</span></div>
+          <div class="feature-row"><span class="feature-label">POS integration</span><span class="pill pill-strong">Strong</span></div>
+        </div>
+
+        <div class="tool-card" data-cat="core" onclick="this.classList.toggle('selected')">
+          <span class="tool-badge badge-core">Core AI brain</span>
+          <div class="tool-name">Kafoodle</div>
+          <div class="tool-tagline">Allergen &amp; nutrition compliance with auto-updated digital menus</div>
+          <div class="feature-row"><span class="feature-label">Recipe intelligence</span><span class="pill pill-med">Moderate</span></div>
+          <div class="feature-row"><span class="feature-label">Inventory control</span><span class="pill pill-weak">Basic</span></div>
+          <div class="feature-row"><span class="feature-label">Allergen / compliance</span><span class="pill pill-strong">Excellent</span></div>
+          <div class="feature-row"><span class="feature-label">Digital menu sync</span><span class="pill pill-strong">QR / Web</span></div>
+          <div class="feature-row"><span class="feature-label">POS integration</span><span class="pill pill-weak">Limited</span></div>
+        </div>
+
+        <div class="tool-card" data-cat="cost" onclick="this.classList.toggle('selected')">
+          <span class="tool-badge badge-cost">Cost &amp; invoicing</span>
+          <div class="tool-name">Supy</div>
+          <div class="tool-tagline">AI invoice digitisation &amp; live supplier pricing with margin drift alerts</div>
+          <div class="feature-row"><span class="feature-label">Recipe intelligence</span><span class="pill pill-weak">Basic</span></div>
+          <div class="feature-row"><span class="feature-label">Inventory control</span><span class="pill pill-med">Moderate</span></div>
+          <div class="feature-row"><span class="feature-label">Allergen / compliance</span><span class="pill pill-weak">None</span></div>
+          <div class="feature-row"><span class="feature-label">Supplier pricing AI</span><span class="pill pill-strong">Excellent</span></div>
+          <div class="feature-row"><span class="feature-label">What-if modelling</span><span class="pill pill-strong">Strong</span></div>
+        </div>
+
+        <div class="tool-card" data-cat="menu" onclick="this.classList.toggle('selected')">
+          <span class="tool-badge badge-menu">Menu intelligence</span>
+          <div class="tool-name">Tastewise / Loman</div>
+          <div class="tool-tagline">AI demand forecasting, POS-driven pricing &amp; product-mix optimisation</div>
+          <div class="feature-row"><span class="feature-label">Recipe intelligence</span><span class="pill pill-weak">None</span></div>
+          <div class="feature-row"><span class="feature-label">Inventory control</span><span class="pill pill-weak">None</span></div>
+          <div class="feature-row"><span class="feature-label">Demand forecasting</span><span class="pill pill-strong">Strong</span></div>
+          <div class="feature-row"><span class="feature-label">Menu optimisation</span><span class="pill pill-strong">Strong</span></div>
+          <div class="feature-row"><span class="feature-label">Trend analysis</span><span class="pill pill-strong">Strong</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Comparison Table -->
+    <section>
+      <div class="section-label">Feature comparison</div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Apicbase</th>
+              <th>Kafoodle</th>
+              <th>Supy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>AI recipe fills</td><td><span class="dot dot-s">●</span></td><td><span class="dot dot-m">●</span></td><td><span class="dot dot-w">●</span></td></tr>
+            <tr><td>Live food costing</td><td><span class="dot dot-s">●</span></td><td><span class="dot dot-m">●</span></td><td><span class="dot dot-s">●</span></td></tr>
+            <tr><td>POS-linked depletion</td><td><span class="dot dot-s">●</span></td><td><span class="dot dot-w">●</span></td><td><span class="dot dot-w">●</span></td></tr>
+            <tr><td>Allergen auto-calc</td><td><span class="dot dot-m">●</span></td><td><span class="dot dot-s">●</span></td><td><span class="dot dot-w">●</span></td></tr>
+            <tr><td>Nutrition labelling</td><td><span class="dot dot-w">●</span></td><td><span class="dot dot-s">●</span></td><td><span class="dot dot-w">●</span></td></tr>
+            <tr><td>Digital menu sync</td><td><span class="dot dot-m">●</span></td><td><span class="dot dot-s">●</span></td><td><span class="dot dot-w">●</span></td></tr>
+            <tr><td>Invoice digitisation</td><td><span class="dot dot-w">●</span></td><td><span class="dot dot-w">●</span></td><td><span class="dot dot-s">●</span></td></tr>
+            <tr><td>Margin drift alerts</td><td><span class="dot dot-m">●</span></td><td><span class="dot dot-w">●</span></td><td><span class="dot dot-s">●</span></td></tr>
+            <tr><td>Multi-site support</td><td><span class="dot dot-s">●</span></td><td><span class="dot dot-m">●</span></td><td><span class="dot dot-m">●</span></td></tr>
+            <tr><td>Demand forecasting</td><td><span class="dot dot-w">●</span></td><td><span class="dot dot-w">●</span></td><td><span class="dot dot-w">●</span></td></tr>
+          </tbody>
+        </table>
+        <div class="legend">
+          <span><span class="dot dot-s">●</span> Strong</span>
+          <span><span class="dot dot-m">●</span> Partial</span>
+          <span><span class="dot dot-w">●</span> Absent / Minimal</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Architecture -->
+    <section>
+      <div class="section-label">Recommended stack architecture</div>
+      <div class="arch-layers">
+
+        <div class="arch-layer layer-purple">
+          <div class="layer-title">Advisory layer — menu intelligence &amp; demand AI</div>
+          <div class="layer-tags">
+            <span class="tag tag-purple">Tastewise</span>
+            <span class="tag tag-purple">Loman</span>
+            <span class="tag tag-purple">AI menu planner</span>
+          </div>
+        </div>
+
+        <div class="arch-arrow">↓ pricing &amp; product-mix suggestions</div>
+
+        <div class="arch-layer layer-teal">
+          <div class="layer-title">Core source of truth — recipes, inventory &amp; compliance</div>
+          <div class="layer-tags">
+            <span class="tag tag-teal">Apicbase — recipes, inventory, costing</span>
+            <span class="tag tag-teal">Kafoodle — allergens, nutrition, digital menus</span>
+          </div>
+        </div>
+
+        <div class="arch-arrow">↓ live ingredient cost updates</div>
+
+        <div class="arch-layer layer-amber">
+          <div class="layer-title">Purchasing intelligence — supplier &amp; invoice AI</div>
+          <div class="layer-tags">
+            <span class="tag tag-amber">Supy — invoice digitisation, live pricing, margin alerts</span>
+          </div>
+        </div>
+
+        <div class="arch-arrow">↓ sales data &amp; stock depletion signals</div>
+
+        <div class="arch-layer layer-blue">
+          <div class="layer-title">Data sources</div>
+          <div class="layer-tags">
+            <span class="tag tag-blue">POS system</span>
+            <span class="tag tag-blue">Reservations</span>
+            <span class="tag tag-blue">Supplier invoices</span>
+            <span class="tag tag-blue">Stock counts</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Insight cards -->
+    <section>
+      <div class="section-label">Key insights</div>
+      <div class="insight-grid">
+
+        <div class="insight-card">
+          <div class="insight-icon">🧠</div>
+          <div class="insight-title">Start with Apicbase</div>
+          <div class="insight-body">Use it as the production and costing engine — recipes, inventory, purchasing, and menu engineering under one roof. It should be your central data hub.</div>
+        </div>
+
+        <div class="insight-card">
+          <div class="insight-icon">⚠️</div>
+          <div class="insight-title">Add Kafoodle for compliance</div>
+          <div class="insight-body">Kafoodle acts as your allergen and digital menu layer. When an ingredient changes, labels and menus update automatically — critical for UK Natasha's Law compliance.</div>
+        </div>
+
+        <div class="insight-card">
+          <div class="insight-icon">📄</div>
+          <div class="insight-title">Supy handles your invoices</div>
+          <div class="insight-body">Plug Supy in to digitise supplier invoices and keep ingredient costs live. It feeds real-time pricing into your recipe GP figures without manual data entry.</div>
+        </div>
+
+        <div class="insight-card">
+          <div class="insight-icon">📊</div>
+          <div class="insight-title">Menu AI is the top layer</div>
+          <div class="insight-body">Tastewise or Loman sit on top, reading your POS and cost data to suggest pricing, flag low-margin dishes, and forecast demand for specials.</div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    Built with Claude · AI Restaurant Tools Comparison Guide
+  </div>
+</footer>
+
+<script>
+  function filterCards(cat, el) {
+    document.querySelectorAll('nav .chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.tool-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
